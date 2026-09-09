@@ -9,7 +9,6 @@
   >
   <title>Inder Gandhi</title>
   <link rel="canonical" href="https://isga.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <script>
     (() => {
@@ -86,7 +85,6 @@
     }
 
     body {
-      min-width: 20rem;
       margin: 0;
       background: var(--cp-bg);
       color: var(--cp-text);
@@ -96,13 +94,19 @@
     }
 
     a {
-      color: inherit;
+      color: var(--cp-text);
+      text-decoration-color: var(--cp-border-strong);
       text-decoration-thickness: 1px;
-      text-underline-offset: 0.24em;
+      text-underline-offset: 0.28em;
     }
 
     a:hover {
       color: var(--cp-accent);
+      text-decoration-color: var(--cp-accent);
+    }
+
+    a:active {
+      transform: translateY(1px);
     }
 
     :focus-visible {
@@ -117,193 +121,219 @@
 
     .skip-link {
       position: fixed;
-      top: 1rem;
-      left: 1rem;
+      top: 0.75rem;
+      left: 0.75rem;
       z-index: 2;
-      padding: 0.65rem 0.9rem;
-      border-radius: 0.625rem;
+      padding: 0.7rem 0.9rem;
       background: var(--cp-accent);
       color: var(--cp-accent-fg);
-      transform: translateY(-180%);
+      transform: translateY(-160%);
     }
 
     .skip-link:focus {
       transform: translateY(0);
     }
 
-    .page {
-      width: min(100% - 3rem, 72rem);
+    .shell {
+      width: min(calc(100% - 3rem), 82rem);
       margin-inline: auto;
     }
 
     .site-header {
       display: flex;
-      min-height: 6rem;
+      min-height: 4.5rem;
       align-items: center;
       justify-content: space-between;
       gap: 2rem;
       border-bottom: 1px solid var(--cp-border);
     }
 
-    .name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
+    .identity {
+      font-size: 0.92rem;
+      font-weight: 720;
+      letter-spacing: -0.01em;
       text-decoration: none;
+      white-space: nowrap;
     }
 
-    .header-links,
+    .site-nav,
     .footer-links {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: clamp(1rem, 3vw, 2rem);
       font-size: 0.82rem;
     }
 
-    .header-links a,
+    .site-nav a,
     .footer-links a {
       color: var(--cp-text-muted);
+      white-space: nowrap;
     }
 
-    .header-links a:hover,
+    .site-nav a:hover,
     .footer-links a:hover {
       color: var(--cp-accent);
     }
 
     .hero {
       display: grid;
-      min-height: 76svh;
-      padding-block: clamp(5rem, 12vw, 9rem);
+      min-height: calc(100dvh - 4.5rem);
+      padding-block: clamp(2.5rem, 7vh, 5.5rem);
       align-content: center;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(0.75rem, 2vw, 2rem);
     }
 
-    .eyebrow,
-    .section-label,
-    .chapter-company {
+    .hero h1 {
+      grid-column: 2 / -1;
+      max-width: 14ch;
       margin: 0;
-      color: var(--cp-text-muted);
-      font-size: 0.72rem;
-      font-weight: 650;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 12ch;
-      margin: 1.4rem 0 0;
-      font-size: clamp(3.7rem, 8vw, 7rem);
+      font-size: clamp(4rem, 8.8vw, 7.8rem);
       font-weight: 620;
-      letter-spacing: -0.065em;
-      line-height: 0.96;
+      letter-spacing: -0.072em;
+      line-height: 0.92;
+      text-wrap: balance;
     }
 
     .hero-intro {
-      max-width: 38rem;
-      margin: 2.5rem 0 0;
+      grid-column: 7 / -1;
+      max-width: 35rem;
+      margin: clamp(2rem, 5vh, 4rem) 0 0;
       color: var(--cp-text-muted);
-      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-size: clamp(1.05rem, 1.7vw, 1.35rem);
       line-height: 1.55;
     }
 
-    .story {
-      padding-block: clamp(5rem, 10vw, 8rem);
+    .method {
+      padding-block: clamp(5rem, 11vw, 10rem);
       border-top: 1px solid var(--cp-border);
+    }
+
+    .method p {
+      max-width: 19ch;
+      margin: 0 0 0 8%;
+      font-size: clamp(2.6rem, 6vw, 5.8rem);
+      font-weight: 580;
+      letter-spacing: -0.06em;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+
+    .method span {
+      color: var(--cp-accent);
+    }
+
+    .story {
+      padding-bottom: clamp(6rem, 12vw, 11rem);
     }
 
     .story-heading {
-      max-width: 18ch;
-      margin: 1rem 0 clamp(3.5rem, 7vw, 6rem);
-      font-size: clamp(2rem, 4vw, 3.4rem);
-      font-weight: 580;
-      letter-spacing: -0.045em;
-      line-height: 1.1;
-    }
-
-    .chapters {
+      max-width: 24rem;
+      margin: 0 0 clamp(5rem, 11vw, 10rem);
+      padding-top: 1.4rem;
       border-top: 1px solid var(--cp-border-strong);
+      color: var(--cp-text-muted);
+      font-size: 0.82rem;
+      font-weight: 650;
     }
 
     .chapter {
-      display: grid;
-      padding-block: clamp(2.5rem, 5vw, 4.5rem);
-      grid-template-columns: minmax(8rem, 0.32fr) minmax(0, 1fr);
-      gap: clamp(2rem, 6vw, 6rem);
-      border-bottom: 1px solid var(--cp-border);
+      max-width: 51rem;
+      padding-block: clamp(3.5rem, 8vw, 7rem);
     }
 
-    .chapter-copy h2 {
+    .chapter h2 {
+      max-width: 14ch;
       margin: 0;
-      font-size: clamp(1.8rem, 3.5vw, 3rem);
-      font-weight: 570;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
+      font-size: clamp(2.35rem, 5vw, 4.6rem);
+      font-weight: 590;
+      letter-spacing: -0.055em;
+      line-height: 1.02;
+      text-wrap: balance;
     }
 
-    .chapter-copy p {
+    .chapter p {
       max-width: 42rem;
-      margin: 1.2rem 0 0;
+      margin: 1.75rem 0 0;
       color: var(--cp-text-muted);
-      font-size: clamp(1rem, 1.5vw, 1.14rem);
-      line-height: 1.7;
+      font-size: clamp(1.05rem, 1.55vw, 1.22rem);
+      line-height: 1.75;
     }
 
-    .outcome {
-      display: block;
-      margin-top: 1.35rem;
-      color: var(--cp-accent);
-      font-size: 0.88rem;
-      font-weight: 700;
+    .chapter strong {
+      color: var(--cp-text);
+      font-weight: 650;
     }
 
-    .throughline {
-      padding-block: clamp(6rem, 13vw, 11rem);
+    .origins {
+      margin-right: auto;
     }
 
-    .throughline p {
-      max-width: 21ch;
-      margin: 0;
-      font-size: clamp(2.6rem, 6vw, 5.4rem);
-      font-weight: 570;
-      letter-spacing: -0.06em;
-      line-height: 1.03;
+    .cisco {
+      margin-right: 5%;
+      margin-left: auto;
     }
 
-    .throughline span {
-      color: var(--cp-accent);
+    .lineaje {
+      max-width: 47rem;
+      margin-left: 17%;
     }
 
-    .proof {
-      padding-block: clamp(4rem, 8vw, 7rem);
-      border-top: 1px solid var(--cp-border);
-    }
-
-    .proof-line {
+    .current {
       display: grid;
-      margin-top: 1.5rem;
+      max-width: none;
+      margin-top: clamp(2rem, 5vw, 5rem);
+      padding: clamp(3rem, 7vw, 6.5rem) clamp(1.5rem, 7vw, 6rem);
+      grid-template-columns: minmax(11rem, 0.65fr) minmax(0, 1.35fr);
+      gap: clamp(2rem, 7vw, 7rem);
+      background: var(--cp-bg-elevated);
+      border-top: 4px solid var(--cp-accent);
+    }
+
+    .current h2 {
+      font-size: clamp(2.8rem, 6vw, 5.7rem);
+    }
+
+    .current p {
+      margin-top: 0.35rem;
+    }
+
+    .coda {
+      padding-block: clamp(6rem, 13vw, 12rem);
+    }
+
+    .coda p {
+      max-width: 24ch;
+      margin: 0;
+      font-size: clamp(2.4rem, 5.5vw, 5rem);
+      font-weight: 560;
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    .patent-line {
+      display: flex;
+      margin-top: clamp(3rem, 7vw, 6rem);
       padding-top: 1.5rem;
-      grid-template-columns: minmax(0, 1fr) auto;
       align-items: baseline;
+      justify-content: space-between;
       gap: 2rem;
       border-top: 1px solid var(--cp-border-strong);
-    }
-
-    .proof-line strong {
-      max-width: 24ch;
-      font-size: clamp(1.6rem, 3vw, 2.5rem);
-      font-weight: 570;
-      letter-spacing: -0.04em;
-      line-height: 1.15;
-    }
-
-    .proof-line a {
       color: var(--cp-text-muted);
-      font-size: 0.82rem;
+      font-size: 0.9rem;
+    }
+
+    .patent-line strong {
+      color: var(--cp-text);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 620;
     }
 
     .site-footer {
       display: flex;
       min-height: 8rem;
+      padding-block: 2rem;
       align-items: center;
       justify-content: space-between;
       gap: 2rem;
@@ -312,43 +342,131 @@
       font-size: 0.78rem;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      .hero h1,
+      .hero-intro {
+        animation: arrive 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .hero-intro {
+        animation-delay: 110ms;
+      }
+
+      a,
+      .skip-link {
+        transition:
+          color 180ms ease,
+          text-decoration-color 180ms ease,
+          transform 180ms ease;
+      }
+
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(1.25rem);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    @media (max-width: 56rem) {
+      .hero h1 {
+        grid-column: 1 / -1;
+      }
+
+      .hero-intro {
+        grid-column: 5 / -1;
+      }
+
+      .lineaje {
+        margin-left: 8%;
+      }
+
+      .current {
+        grid-template-columns: 1fr;
+      }
+
+      .current p {
+        margin-top: 1rem;
+      }
+    }
+
     @media (max-width: 42rem) {
-      .page {
-        width: min(100% - 2rem, 72rem);
+      .shell {
+        width: min(calc(100% - 2rem), 82rem);
       }
 
       .site-header {
-        min-height: 5rem;
+        min-height: 4rem;
       }
 
-      .header-links {
-        gap: 1rem;
+      .site-nav {
+        gap: 0.9rem;
       }
 
       .hero {
-        min-height: 72svh;
+        min-height: calc(100dvh - 4rem);
+        padding-block: 3rem;
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1,
+      .hero-intro {
+        grid-column: 1;
+      }
+
+      .hero h1 {
+        max-width: 11ch;
+        font-size: clamp(3.25rem, 16.5vw, 5rem);
+        line-height: 0.94;
+      }
+
+      .hero-intro {
+        margin-top: 2rem;
+      }
+
+      .method p {
+        margin-left: 0;
+      }
+
+      .chapter,
+      .lineaje {
+        max-width: none;
+        margin-inline: 0;
         padding-block: 4rem;
       }
 
-      h1 {
-        font-size: clamp(3.35rem, 17vw, 5rem);
+      .current {
+        margin-inline: -1rem;
+        padding: 3.5rem 1rem 4rem;
       }
 
-      .chapter {
-        grid-template-columns: 1fr;
-        gap: 1rem;
+      .patent-line,
+      .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
       }
 
-      .proof-line {
-        grid-template-columns: 1fr;
+      .patent-line {
         gap: 1rem;
       }
 
       .site-footer {
-        padding-block: 2rem;
-        align-items: flex-start;
-        flex-direction: column;
         justify-content: center;
+      }
+    }
+
+    @media (max-width: 23rem) {
+      .identity {
+        font-size: 0.84rem;
+      }
+
+      .site-nav,
+      .footer-links {
+        font-size: 0.76rem;
       }
     }
 
@@ -356,111 +474,114 @@
       html {
         scroll-behavior: auto;
       }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.01ms;
+      }
     }
   </style>
 </head>
 
 <body>
-  <a class="skip-link" href="#story">Skip to story</a>
+  <a class="skip-link" href="#main-content">Skip to story</a>
 
-  <header class="site-header page">
-    <a class="name" href="/">Inder Gandhi</a>
-    <nav class="header-links" aria-label="Contact">
+  <header class="site-header shell">
+    <a class="identity" href="https://isga.github.io/">Inder Gandhi</a>
+    <nav class="site-nav" aria-label="Contact">
       <a href="mailto:indermeet.gandhi@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/indermeet/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero page" aria-labelledby="hero-title">
-      <p class="eyebrow">Product leader. Engineer at heart.</p>
-      <h1 id="hero-title">I turn complex systems into products people can trust.</h1>
+  <main id="main-content">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <h1 id="hero-title">I build systems people can trust.</h1>
       <p class="hero-intro">
-        I started in distributed systems, moved into product, and kept the same habit:
-        understand the real constraint, make the tradeoff clear, and ship what changes the outcome.
+        My path runs from distributed infrastructure to products, startups,
+        and the safety systems around AI and agents.
       </p>
     </section>
 
-    <section class="story page" id="story" aria-labelledby="story-title">
-      <p class="section-label">The story</p>
-      <h2 class="story-heading" id="story-title">Each move brought me closer to the problem.</h2>
-
-      <div class="chapters">
-        <article class="chapter">
-          <p class="chapter-company">IBM · Starent · Cisco</p>
-          <div class="chapter-copy">
-            <h2>Learn the system.</h2>
-            <p>
-              I spent seven years building enterprise infrastructure, mobile packet core,
-              LTE, and Wi-Fi systems. That work taught me to think in failures, dependencies,
-              scale, and recovery.
-            </p>
-            <span class="outcome">I led 15 engineers.</span>
-          </div>
-        </article>
-
-        <article class="chapter">
-          <p class="chapter-company">Cisco</p>
-          <div class="chapter-copy">
-            <h2>Turn it into a product.</h2>
-            <p>
-              I moved into product to build AI Network Analytics, Private 5G,
-              subscription software, and shared platform services across Cisco.
-              The job changed. The systems thinking did not.
-            </p>
-            <span class="outcome">AI Network Analytics grew 6x in APs and 10x in clients. Subscriptions added about $300M in ARR.</span>
-          </div>
-        </article>
-
-        <article class="chapter">
-          <p class="chapter-company">Lineaje</p>
-          <div class="chapter-copy">
-            <h2>Build from zero.</h2>
-            <p>
-              I joined a Series A security company as its first product manager and Head of Product.
-              I built the portfolio, the pricing, and the customer-embedded engineering motion
-              that turned field problems into shipped products.
-            </p>
-            <span class="outcome">The portfolio grew from 1 product to 5 in 18 months as revenue grew about 10x.</span>
-          </div>
-        </article>
-
-        <article class="chapter">
-          <p class="chapter-company">Microsoft</p>
-          <div class="chapter-copy">
-            <h2>Make AI safer.</h2>
-            <p>
-              I now build the guardrails, evaluations, observability, detections,
-              and response systems around AI and agents. The goal is simple:
-              let people use powerful systems without losing control of them.
-            </p>
-            <span class="outcome">Prompt-injection protection screens 600K+ emails each day.</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="throughline page" aria-label="Career throughline">
+    <section class="method shell" aria-label="Working method">
       <p>
-        Different companies. Same work:
-        <span>build what people can trust.</span>
+        The role changed. <span>The systems thinking did not.</span>
       </p>
     </section>
 
-    <section class="proof page" aria-labelledby="proof-title">
-      <p class="section-label">One more thread</p>
-      <div class="proof-line">
-        <strong id="proof-title">75+ issued U.S. patents across the same arc.</strong>
+    <section class="story shell" aria-labelledby="story-title">
+      <h2 class="story-heading" id="story-title">
+        One path, from the machinery to the decisions around it.
+      </h2>
+
+      <article class="chapter origins">
+        <h2>I learned how systems fail.</h2>
+        <p>
+          At IBM, Starent, and Cisco, I spent seven years building enterprise
+          infrastructure, mobile packet core, LTE, and Wi-Fi systems. I learned
+          to think in failures, dependencies, scale, and recovery, then led
+          <strong>15 engineers</strong> doing the work.
+        </p>
+      </article>
+
+      <article class="chapter cisco">
+        <h2>At Cisco, I turned systems into products.</h2>
+        <p>
+          That foundation followed me into product at Cisco. I built AI Network
+          Analytics, Private 5G, subscription software, and shared platform
+          services. AI Network Analytics grew <strong>6x in access points and
+          10x in clients</strong>, while subscriptions added about
+          <strong>$300M in ARR</strong>. The job changed, but the discipline
+          stayed: find the constraint, make the tradeoff clear, and ship what
+          changes the outcome.
+        </p>
+      </article>
+
+      <article class="chapter lineaje">
+        <h2>Lineaje started at zero.</h2>
+        <p>
+          At Lineaje, a Series A security company, I became the first product
+          manager and Head of Product. I built the portfolio, pricing, and a
+          customer-embedded engineering motion that turned field problems into
+          shipped products. In 18 months, the portfolio grew
+          <strong>from one product to five</strong> as revenue grew about
+          <strong>10x</strong>.
+        </p>
+      </article>
+
+      <article class="chapter current">
+        <div>
+          <h2>Now, I make AI and agents safer.</h2>
+        </div>
+        <p>
+          At Microsoft, the earlier chapters meet. I build guardrails,
+          evaluations, observability, detections, and response systems around
+          AI and agents. Prompt-injection protection screens
+          <strong>600K+ emails each day</strong>. The goal is to let people use
+          powerful systems without losing control of them.
+        </p>
+      </article>
+    </section>
+
+    <section class="coda shell" aria-labelledby="coda-title">
+      <p id="coda-title">
+        Different scale. Different stakes. The same responsibility to earn trust.
+      </p>
+      <div class="patent-line">
+        <strong>75+ issued U.S. patents follow the same arc.</strong>
         <a
           href="https://patents.google.com/?inventor=indermeet+Gandhi&amp;oq=inventor:(indermeet+Gandhi)&amp;sort=new"
           target="_blank"
           rel="noopener noreferrer"
-        >Patent record</a>
+        >View patent record</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer page">
+  <footer class="site-footer shell">
     <span>Mountain View, California</span>
     <div class="footer-links">
       <a href="mailto:indermeet.gandhi@gmail.com">Email</a>
