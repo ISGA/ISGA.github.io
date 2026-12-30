@@ -1,0 +1,443 @@
+/* ==========================================================================
+   Site-Wide Stylesheet — Adapted from Jon Barron (jonbarron.github.io)
+   and Jeff Dean (jeffdean.info)
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --text: #1f2328;
+  --muted: #57606a;
+  --subtle-border: #e6e8ec;
+  --link: #1772d0;
+  --link-hover: #f09228;
+  --highlight-bg: #ffffd0;
+  --chip-bg: #f6f8fa;
+  --chip-active-bg: #1772d0;
+  --chip-active-text: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Lato', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.page-wrap {
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+/* Hero / Bio */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 12px 4px 20px;
+}
+
+.hero-bio {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hero-name {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: #111111;
+  line-height: 1.2;
+}
+
+.hero-bio p {
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+.hero-links {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.hero-links .sep {
+  color: #b0b7c0;
+  user-select: none;
+}
+
+/* Section headings */
+.section {
+  margin-top: 30px;
+}
+
+.section-heading {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 400;
+  color: #111111;
+  letter-spacing: -0.01em;
+}
+
+.section-intro {
+  margin: 0 0 14px;
+  color: var(--text);
+}
+
+.summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  margin: 12px 0 16px;
+  background: var(--chip-bg);
+  border: 1px solid var(--subtle-border);
+  border-radius: 6px;
+  font-size: 13.2px;
+  color: var(--muted);
+}
+
+.summary-strip strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Writing & Career lists */
+.writing-list,
+.misc-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.writing-item {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--subtle-border);
+  background: #ffffff;
+}
+
+.writing-item.highlighted {
+  background: var(--highlight-bg);
+  border-color: #ece6a8;
+}
+
+.writing-date {
+  flex: 0 0 104px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.writing-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.writing-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.writing-desc {
+  margin: 4px 0 0;
+  font-size: 13.8px;
+  color: #24292f;
+}
+
+.misc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.misc-label {
+  flex: 0 0 150px;
+  font-weight: 700;
+  color: #111111;
+  font-size: 13.8px;
+}
+
+.misc-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Post Header & Controls */
+.post-nav {
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.post-title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 400;
+  color: #111111;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.post-meta {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Learnings box */
+.learnings-box {
+  background: var(--chip-bg);
+  border: 1px solid var(--subtle-border);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin: 18px 0 24px;
+}
+
+.learnings-box h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.learnings-box p {
+  margin: 0 0 10px;
+}
+
+.learnings-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.learnings-list li {
+  margin: 0 0 8px;
+}
+
+.learnings-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Filter controls — Jeff Dean style */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  border: 1px solid var(--subtle-border);
+  background: var(--chip-bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pill:hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.pill.active {
+  background: var(--chip-active-bg);
+  border-color: var(--chip-active-bg);
+  color: var(--chip-active-text);
+}
+
+.search-input {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  width: 200px;
+  color: var(--text);
+  background: #ffffff;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--link);
+  box-shadow: 0 0 0 2px rgba(23, 114, 208, 0.12);
+}
+
+.controls-meta {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Reading entries */
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entry-card {
+  padding: 14px 16px;
+  border: 1px solid var(--subtle-border);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.entry-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.entry-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.entry-num {
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: 4px;
+}
+
+.entry-tag {
+  display: inline-block;
+  background: rgba(23, 114, 208, 0.08);
+  color: #1258a3;
+  border: 1px solid rgba(23, 114, 208, 0.16);
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.entry-author {
+  margin: 3px 0 6px;
+  font-size: 13.2px;
+  color: var(--muted);
+}
+
+.entry-summary {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #24292f;
+}
+
+.entry-messages {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.8px;
+}
+
+.entry-messages li {
+  margin: 0 0 5px;
+}
+
+.entry-messages li:last-child {
+  margin-bottom: 0;
+}
+
+.empty-state {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--subtle-border);
+  border-radius: 6px;
+  display: none;
+}
+
+/* Footer — Jon Barron classic right-aligned credit */
+.footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--subtle-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 680px) {
+  .writing-item,
+  .misc-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .writing-date,
+  .misc-label {
+    flex: 0 0 auto;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
