@@ -417,6 +417,156 @@ input {
   display: none;
 }
 
+/* Resume page */
+.resume-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--subtle-border);
+}
+
+.resume-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+  color: #111111;
+  letter-spacing: -0.015em;
+}
+
+.resume-contact {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.resume-contact .sep {
+  color: #b0b7c0;
+  margin: 0 5px;
+}
+
+.resume-section {
+  margin-top: 24px;
+}
+
+.resume-section h2 {
+  margin: 0 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--subtle-border);
+  font-size: 17px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.01em;
+}
+
+.resume-bullets {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.resume-bullets li {
+  margin: 0 0 6px;
+}
+
+.resume-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-grid li {
+  font-size: 14px;
+}
+
+.role-block {
+  margin-top: 16px;
+}
+
+.role-block:first-of-type {
+  margin-top: 8px;
+}
+
+.company-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 18px;
+}
+
+.company-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.company-location {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.company-note {
+  margin: 4px 0 8px;
+  font-size: 13.8px;
+  color: var(--muted);
+}
+
+.role-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 10px;
+}
+
+.role-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.role-dates {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.role-scope {
+  margin: 3px 0 6px;
+  font-size: 13.8px;
+  color: #24292f;
+}
+
+@media print {
+  .post-nav,
+  .print-btn,
+  .footer {
+    display: none !important;
+  }
+
+  .page-wrap {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  a {
+    color: #000000;
+  }
+}
+
 /* Footer — Jon Barron classic right-aligned credit */
 .footer {
   margin-top: 44px;
