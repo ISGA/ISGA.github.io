@@ -364,6 +364,12 @@ input {
   margin-right: 4px;
 }
 
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
 .entry-tag {
   display: inline-block;
   background: rgba(23, 114, 208, 0.08);
